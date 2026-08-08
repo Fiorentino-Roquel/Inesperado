@@ -1,0 +1,4 @@
+# Duplicate local copy (same track as assets/musica.mp3)
+assets/Sabor*.mp3
+.DS_Store
+Thumbs.db

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Carta Uno — Inesperado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Outfit:wght@300;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <div class="soft-dust" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto" playsinline>
+    <source src="assets/musica.mp3" type="audio/mpeg" />
+    <source src="assets/Sabor%20a%20m%C3%AD.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="spotify-player" id="spotifyPlayer">
+    <button type="button" class="spotify-player__toggle" id="spotifyToggle" aria-pressed="false" aria-label="Silenciar o reanudar música">
+      <svg class="spotify-player__vinyl" viewBox="0 0 128 128" width="40" height="40" aria-hidden="true">
+        <rect width="128" height="128" fill="#0a0a0a"></rect>
+        <circle cx="20" cy="20" r="2" fill="#ffd6de"></circle>
+        <circle cx="40" cy="30" r="2" fill="#ffd6de"></circle>
+        <circle cx="60" cy="10" r="2" fill="#ffd6de"></circle>
+        <circle cx="80" cy="40" r="2" fill="#ffd6de"></circle>
+        <circle cx="100" cy="20" r="2" fill="#ffd6de"></circle>
+        <circle cx="120" cy="50" r="2" fill="#ffd6de"></circle>
+        <circle cx="90" cy="30" r="10" fill="#fff" fill-opacity="0.35"></circle>
+        <circle cx="90" cy="30" r="8" fill="#ff8fa3"></circle>
+        <path d="M0 128 Q32 64 64 128 T128 128" fill="#7a2038"></path>
+        <path d="M0 128 Q32 48 64 128 T128 128" fill="#a83252"></path>
+        <path d="M0 128 Q32 32 64 128 T128 128" fill="#ff4d6d"></path>
+      </svg>
+      <span class="spotify-player__hub" aria-hidden="true"></span>
+    </button>
+    <p class="spotify-player__now" id="musicLabel">Sabor a mí</p>
+  </div>
+
+  <main class="stage" id="introStage">
+    <p class="eyebrow">Carta Uno</p>
+    <h1 class="title">Inesperado</h1>
+    <p class="title-whisper">El inicio de una historia que no se planeó</p>
+    <button type="button" class="btn-class-name" id="startBtn" aria-label="Comenzar">
+      <span class="back"></span>
+      <span class="front"></span>
+    </button>
+  </main>
+
+  <canvas id="fullCanvas" class="full-canvas" aria-hidden="true"></canvas>
+
+  <p class="para-label" id="paraLabel">Para <span aria-hidden="true">→</span></p>
+
+  <button type="button" class="action-btn floating-btn" id="reorganizeBtn">Ordenar</button>
+
+  <button type="button" class="heart-letter-btn" id="letterBtn">
+    <span class="heart-letter-btn__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path d="M12 21s-6.7-4.35-9.33-8.1C.5 9.9 1.1 6.2 4.05 4.55 6.2 3.35 8.85 3.9 12 7.1c3.15-3.2 5.8-3.75 7.95-2.55 2.95 1.65 3.55 5.35 1.38 8.35C18.7 16.65 12 21 12 21z"/>
+      </svg>
+    </span>
+    <span>leer carta</span>
+  </button>
+
+  <section class="quote-screen" id="quoteScreen" hidden>
+    <p class="quote-ornament" aria-hidden="true">✦</p>
+    <p class="quote-text">Sin estar esperando nada, me enamore de ti.</p>
+    <p class="quote-ornament quote-ornament--soft" aria-hidden="true">✦</p>
+  </section>
+
+  <section class="letter-screen" id="letterScreen" hidden>
+    <div class="letter-wrap">
+      <article class="letter-paper" id="letterPaper">
+        <div class="letter-frame" aria-hidden="true"></div>
+        <p class="letter-greeting">Princesa,</p>
+        <p class="letter-body">
+          Cuando te conoci no esperaba que llegaras a mi vida y la cambiaras tanto.
+          Pero cada dia que pasa, mi corazón te quiere cada vez mas.
+          No me imagine en ningun momento que mi amor por ti creceria tanto.
+          Y a pesar de que no estemos siempre juntos, me siento muy afortunado de tenerte en mi vida.
+          Y aunque todo fue inesperado, ahora soy feliz de tenerte a mi lado.
+        </p>
+        <p class="letter-body">
+          Gracias por ser mi lugar seguro.
+        </p>
+        <p class="letter-sign">Att: El corazón</p>
+      </article>
+
+      <div class="letter-actions" id="letterActions">
+        <button type="button" class="icon-btn download-icon-btn" id="downloadBtn" aria-label="Descargar carta" title="Descargar carta">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="M7 11l5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn replay-icon-btn" id="replayBtn" aria-label="Repetir animación" title="Repetir animación">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7" />
+            <path d="M3 4v5h5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/carta-bg-data.js"></script>
+  <script src="libs/jspdf.umd.min.js"></script>
+  <script src="animation.js"></script>
+</body>
+</html>
